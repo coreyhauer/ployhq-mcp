@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ployhq-mcp"
+version = "0.1.0"
+description = "Zero-dependency MCP server for PloyHQ agent-first app hosting"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = ["mcp", "ai-agents", "hosting", "deployment", "cloud"]
+
+[project.urls]
+Homepage = "https://ployhq.com"
+Documentation = "https://ployhq.com/llms.txt"
+Repository = "https://github.com/coreyhauer/ployhq-mcp"
+
+[project.scripts]
+ployhq-mcp = "ployhq_mcp:main"
