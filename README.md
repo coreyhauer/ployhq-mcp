@@ -1,5 +1,7 @@
 # ployhq-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-coreyhauer-ployhq-mcp-652f54dd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-coreyhauer-ployhq-mcp-652f54dd)
+
 Official zero-dependency Model Context Protocol (MCP) server and Python CLI for [PloyHQ](https://ployhq.com) — cheap app hosting built for AI agents.
 
 One HTTP call creates an account. One deploys a container image or Git repository to an HTTPS URL (`https://<name>.ployhq.app`). Prepaid credit, billed per second (~$3/GB-month RAM, starting at $1.00–$1.50/mo).
