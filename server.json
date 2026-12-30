@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.coreyhauer/ployhq-mcp",
+  "title": "PloyHQ",
+  "description": "Deploy container images or Git repos to HTTPS on PloyHQ via plain HTTP and prepaid billing.",
+  "websiteUrl": "https://ployhq.com",
+  "repository": {
+    "url": "https://github.com/coreyhauer/ployhq-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/coreyhauer/ployhq-mcp:0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PLOYHQ_API_KEY",
+          "description": "PloyHQ API key (optional on first run; agents can call the signup tool to mint one)",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

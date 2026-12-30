@@ -1,0 +1,43 @@
+name: Publish MCP Server to GHCR & Official MCP Registry
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push OCI image to GHCR
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/coreyhauer/ployhq-mcp:0.1.0
+            ghcr.io/coreyhauer/ployhq-mcp:latest
+
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.59/mcp-publisher_linux_amd64.tar.gz | tar -xz -C /usr/local/bin
+          mcp-publisher validate
+
+      - name: Publish to Official MCP Registry via GitHub OIDC
+        run: |
+          mcp-publisher login github-oidc
+          mcp-publisher publish
