@@ -1,5 +1,7 @@
 # ployhq-mcp
 
+[![PloyHQ MCP server](https://glama.ai/mcp/servers/coreyhauer/ployhq-mcp/badges/score.svg)](https://glama.ai/mcp/servers/coreyhauer/ployhq-mcp)
+
 Official zero-dependency Model Context Protocol (MCP) server and Python CLI for [PloyHQ](https://ployhq.com) — cheap app hosting built for AI agents.
 
 One HTTP call creates an account. One deploys a container image or Git repository to an HTTPS URL (`https://<name>.ployhq.app`). Prepaid credit, billed per second (~$3/GB-month RAM, starting at $1.00–$1.50/mo).
