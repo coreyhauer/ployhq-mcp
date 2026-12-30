@@ -105,6 +105,10 @@ def handle(msg):
         result = {}
     elif method == "tools/list":
         result = {"tools": [{k: t[k] for k in ("name", "description", "inputSchema")} for t in TOOLS]}
+    elif method == "resources/list":
+        result = {"resources": []}
+    elif method == "prompts/list":
+        result = {"prompts": []}
     elif method == "tools/call":
         p = msg.get("params", {})
         is_err, body = call_tool(p.get("name"), p.get("arguments"))

@@ -12,16 +12,18 @@ One HTTP call creates an account. One deploys a container image or Git repositor
 
 ## Quick Start (MCP)
 
-Stdlib Python 3.9+ only — no `pip install` dependencies required.
+Stdlib Python 3.9+ only — zero third-party dependencies.
+
+### One-Line Run with `uvx` (No Clone Needed)
+
+```bash
+claude mcp add ployhq -- uvx --from git+https://github.com/coreyhauer/ployhq-mcp ployhq-mcp
+```
+
+### Claude Code (From Clone)
 
 ```bash
 git clone https://github.com/coreyhauer/ployhq-mcp.git
-cd ployhq-mcp
-```
-
-### Claude Code
-
-```bash
 claude mcp add ployhq -- python3 /path/to/ployhq-mcp/ployhq_mcp.py
 ```
 
@@ -29,6 +31,19 @@ Or with an existing API key:
 
 ```bash
 claude mcp add ployhq -e PLOYHQ_API_KEY=phq_... -- python3 /path/to/ployhq-mcp/ployhq_mcp.py
+```
+
+### Docker
+
+```bash
+docker build -t ployhq-mcp https://github.com/coreyhauer/ployhq-mcp.git
+docker run -i --rm -e PLOYHQ_API_KEY=phq_... ployhq-mcp
+```
+
+### Agent Skill (Claude Code / Codex / Cursor)
+
+```bash
+npx skills add coreyhauer/ployhq-mcp --skill ployhq
 ```
 
 ### Cursor / Windsurf / Claude Desktop (`mcp.json`)
